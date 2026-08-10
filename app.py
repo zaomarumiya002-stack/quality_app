@@ -2524,7 +2524,7 @@ def page_purchase_orders() -> None:
                 return f"color:{c};font-weight:600"
 
             st.dataframe(
-                df_po.style.applymap(_st_style, subset=["ステータス"]), width="stretch", hide_index=True, height=300,
+                df_po.style.map(_st_style, subset=["ステータス"]), width="stretch", hide_index=True, height=300,
             )
 
             st.markdown("---")
@@ -3107,9 +3107,9 @@ def page_sterilization() -> None:
             def _rev_style(v):
                 return "color:#9e9e9e" if "未確認" in str(v) else "color:#1565c0;font-weight:600"
 
-            styled = df_list.style.applymap(_jdg_style, subset=["判定"])
+            styled = df_list.style.map(_jdg_style, subset=["判定"])
             if "確認者" in df_list.columns:
-                styled = styled.applymap(_rev_style, subset=["確認者"])
+                styled = styled.map(_rev_style, subset=["確認者"])
             st.dataframe(styled, width="stretch", hide_index=True, height=300)
 
             st.markdown("---")
